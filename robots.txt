@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashkanrahab-commits.github.io/A.R-TEAM-Site/sitemap.xml
