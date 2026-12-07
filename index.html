@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A.R Team | تیم توسعه‌دهندگان نوجوان</title>
-    <meta name="description" content="ما یک تیم ۱۵ نفره از نوجوانان با استعداد از سراسر ایران هستیم که اپلیکیشن و بازی می‌سازیم. از ما حمایت کنید.">
     <link rel="stylesheet" href="style.css">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" type="text/css" />
     <style>
         @font-face {
             font-family: 'IranNastaliq';
@@ -21,14 +19,13 @@
     <!-- هدر و لوگو -->
     <header>
         <div class="container">
-            <div class="logo">
+            <div class="logo" onclick="showPage('home')" style="cursor: pointer;">
                 <img src="logo.png" alt="A.R Team Logo" class="header-logo-img">
             </div>
             <nav>
                 <a href="javascript:void(0)" onclick="showPage('home')">درباره ما</a>
                 <a href="javascript:void(0)" onclick="showPage('apps')">اپلیکیشن‌ها</a>
-                <a href="javascript:void(0)" onclick="requestAccess('announcements')">اطلاعیه‌ها</a>
-                <a href="javascript:void(0)" onclick="requestAccess('minutes')">صورت‌جلسات</a>
+                <a href="javascript:void(0)" onclick="requestAccess('minutes')">اطلاعیه‌ها و صورت‌جلسات</a>
                 <a href="javascript:void(0)" onclick="requestAccess('admin')">پنل مدیریت</a>
                 <a href="javascript:void(0)" onclick="showPage('contact')">تماس با ما</a>
             </nav>
@@ -52,8 +49,7 @@
                         با احترام موسس A.R TEAM، اشکان رهاب
                     </div>
                 </div>
-                <!-- دکمه حمایت دقیقاً زیر سخنان موسس -->
-                <a href="mailto:ashkanrahab@gmail.com" class="btn btn-orange">حمایت از ما</a>
+                <a href="mailto:ashkanrahab@gmail.com" class="btn btn-orange" style="display: block; width: fit-content; margin: 0 auto;">حمایت از ما</a>
             </div>
         </div>
     </section>
@@ -63,8 +59,6 @@
         <div class="container">
             <h2 class="section-title">اپلیکیشن‌های ما</h2>
             <div class="app-grid">
-                
-                <!-- قسطینو -->
                 <div class="app-card">
                     <img src="ghestino.png" alt="قسطینو" class="app-icon-img">
                     <h3>قسطینو</h3>
@@ -74,38 +68,98 @@
                         <a href="https://myket.ir/app/com.ghestino.final" class="download-btn myket" target="_blank">دانلود از مایکت</a>
                     </div>
                 </div>
-
-                <!-- ماشین حساب -->
                 <div class="app-card">
                     <img src="calculator.png" alt="ماشین حساب حرفه‌ای" class="app-icon-img">
                     <h3>ماشین حساب حرفه‌ای</h3>
                     <p>ماشین‌حساب مهندسی و حرفه‌ای با رابط کاربری مدرن برای محاسبات روزمره.</p>
                     <div class="app-links">
-                        <a href="#" class="download-btn" target="_blank">به زودی در بازار...</a>
+                        <a href="#" class="download-btn" style="background-color: #475569; cursor: not-allowed;">به زودی در بازار...</a>
                         <a href="https://myket.ir/app/com.ar.calculator" class="download-btn myket" target="_blank">دانلود از مایکت</a>
                     </div>
                 </div>
-
-                <!-- رازنامه -->
                 <div class="app-card">
                     <img src="razname.png" alt="رازنامه کهن" class="app-icon-img">
                     <h3>رازنامه کهن</h3>
-                    <p>یک ماجراجویی ادبی معمایی در دل اشعار حافظ و سعدی. راز نسخه گمشده را کشف کنید.</p>
-                    <div class="app-links">
-                        <a href="#" class="download-btn" target="_blank">به زودی...</a>
-                    </div>
+                    <p>یک ماجراجویی ادبی معمایی در دل اشعار حافظ و سعدی.</p>
+                    <div class="app-links"><a href="#" class="download-btn" style="background-color: #475569; cursor: not-allowed;">به زودی...</a></div>
                 </div>
-
-                <!-- انجمن اشباح -->
                 <div class="app-card">
                     <img src="ashbah.png" alt="انجمن اشباح" class="app-icon-img">
                     <h3>انجمن اشباح</h3>
-                    <p>تجربه یک بازی گروهی و رازآلود در کنار دوستانتان. یک نفر در میان شما شبح است...</p>
-                    <div class="app-links">
-                        <a href="#" class="download-btn" target="_blank">به زودی...</a>
-                    </div>
+                    <p>تجربه یک بازی گروهی و رازآلود در کنار دوستانتان.</p>
+                    <div class="app-links"><a href="#" class="download-btn" style="background-color: #475569; cursor: not-allowed;">به زودی...</a></div>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- صفحه اختصاصی اطلاعیه‌ها و صورت‌جلسات (تمام صفحه) -->
+    <section id="page-minutes" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>📜 اطلاعیه‌ها و صورت‌جلسات</h2>
+                <button onclick="showPage('home')" class="btn btn-gray">بازگشت</button>
+            </div>
+            
+            <div class="content-box">
+                <!-- لیست اطلاعیه‌ها و صورت‌جلسات -->
+                <div id="minutesList" class="large-list"></div>
+            </div>
+
+            <!-- دکمه شناور + برای افزودن -->
+            <button class="fab-btn" onclick="toggleAddMinutesForm()">+</button>
+
+            <!-- فرم افزودن (مخفی است و با + باز می‌شود) -->
+            <div id="addMinutesForm" class="add-form" style="display: none;">
+                <h3>افزودن مورد جدید</h3>
+                <input type="password" id="minutesPass" placeholder="رمز افزودن (RAHAB44008)...">
+                <textarea id="minutesText" rows="4" placeholder="متن اطلاعیه یا صورت‌جلسه را بنویسید..."></textarea>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="addMinutes()" class="btn" style="flex: 1;">ثبت</button>
+                    <button onclick="toggleAddMinutesForm()" class="btn btn-gray" style="flex: 1;">لغو</button>
+                </div>
+                <p id="minutesError" style="color: #ef4444; display: none;">رمز اشتباه است!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحه اختصاصی پنل مدیریت (تمام صفحه) -->
+    <section id="page-admin" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>🛡️ پنل مدیریت سرپرستان</h2>
+                <button onclick="showPage('home')" class="btn btn-gray">بازگشت</button>
+            </div>
+            
+            <div class="content-box">
+                <div class="search-box">
+                    <input type="text" id="searchUID" placeholder="کد یکتای سرپرست را وارد کنید...">
+                    <button onclick="searchAdmin()" class="btn">جستجو</button>
+                </div>
+                <div id="adminDetails" class="admin-detail-card" style="display: none;"></div>
+                <div id="allAdminsList" class="all-admins-grid"></div>
+            </div>
+
+            <!-- دکمه شناور + برای افزودن -->
+            <button class="fab-btn" onclick="toggleAddAdminForm()">+</button>
+
+            <!-- فرم افزودن سرپرست (مخفی) -->
+            <div id="addAdminForm" class="add-form" style="display: none;">
+                <h3>افزودن سرپرست جدید</h3>
+                <input type="password" id="adminPass" placeholder="رمز افزودن (RAHAB44008)...">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="text" id="addName" placeholder="نام و نام خانوادگی">
+                    <input type="number" id="addAge" placeholder="سن">
+                    <input type="text" id="addPhone" placeholder="تلفن همراه">
+                    <input type="email" id="addEmail" placeholder="ایمیل">
+                    <input type="text" id="addSoroush" placeholder="آیدی سروش">
+                    <input type="text" id="addLocation" placeholder="استان و شهر">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button onclick="addAdmin()" class="btn" style="flex: 1;">ثبت</button>
+                    <button onclick="toggleAddAdminForm()" class="btn btn-gray" style="flex: 1;">لغو</button>
+                </div>
+                <p id="adminError" style="color: #ef4444; display: none;">رمز اشتباه است!</p>
             </div>
         </div>
     </section>
@@ -114,18 +168,14 @@
     <section id="page-contact" class="page">
         <div class="container" style="text-align: center; padding: 80px 0;">
             <h2 class="section-title">تماس با ما</h2>
-            <p style="font-size: 18px; color: #94a3b8; margin-bottom: 30px;">ما را در مسیر ساخت اپلیکیشن‌های بهتر همراهی کنید.</p>
             <div style="background: #1e293b; border: 1px solid #334155; padding: 30px; border-radius: 16px; display: inline-block;">
                 <p style="font-size: 16px; margin-bottom: 10px;">ایمیل: <a href="mailto:ashkanrahab@gmail.com" style="color: #38bdf8; text-decoration: none;">ashkanrahab@gmail.com</a></p>
                 <p style="font-size: 16px; color: #38bdf8; font-weight: bold;">تماس: ۰۹۰۵۵۴۹۴۰۰۸</p>
-                <p style="margin-top: 20px; font-size: 12px; color: #64748b;">&copy; ۲۰۲۶ A.R Team. ساخته شده با عشق و تلاش نوجوانان ایرانی.</p>
             </div>
         </div>
     </section>
 
-    <!-- ================= مودال‌ها ================= -->
-
-    <!-- مودال ورود رمز -->
+    <!-- ================= مودال ورود رمز ================= -->
     <div id="authModal" class="modal">
         <div class="modal-content">
             <h3 id="authTitle">ورود به بخش</h3>
@@ -139,75 +189,7 @@
         </div>
     </div>
 
-    <!-- مودال اطلاعیه‌ها -->
-    <div id="announcementsModal" class="modal">
-        <div class="modal-content wide-modal">
-            <h3>📢 اطلاعیه‌های تیم</h3>
-            <div id="announcementsList" class="list-container"></div>
-            <div class="modal-actions">
-                <button onclick="closeModal('announcementsModal')" class="btn">بستن</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- مودال صورت‌جلسات (جداگانه) -->
-    <div id="minutesModal" class="modal">
-        <div class="modal-content wide-modal">
-            <h3>📜 صورت‌جلسات تیم</h3>
-            <div id="minutesList" class="list-container"></div>
-            
-            <hr style="border-color: #334155; margin: 20px 0;">
-            
-            <h4>افزودن صورت‌جلسه جدید (نیازمند رمز)</h4>
-            <input type="password" id="minutesPass" placeholder="رمز افزودن صورت‌جلسه...">
-            <textarea id="minutesText" rows="4" placeholder="متن صورت‌جلسه را اینجا بنویسید..."></textarea>
-            <div class="modal-actions">
-                <button onclick="addMinutes()" class="btn">ثبت صورت‌جلسه</button>
-                <button onclick="closeModal('minutesModal')" class="btn btn-gray">بستن</button>
-            </div>
-            <p id="minutesError" style="color: #ef4444; display: none;">رمز اشتباه است!</p>
-        </div>
-    </div>
-
-    <!-- مودال پنل مدیریت -->
-    <div id="adminModal" class="modal">
-        <div class="modal-content wide-modal">
-            <h3>🛡️ پنل مدیریت سرپرستان</h3>
-            
-            <div class="admin-grid">
-                <!-- بخش جستجو -->
-                <div class="admin-box">
-                    <h4>جستجوی سرپرست</h4>
-                    <input type="text" id="searchUID" placeholder="کد یکتای سرپرست...">
-                    <button onclick="searchAdmin()" class="btn" style="width: 100%;">جستجو</button>
-                    <div id="adminDetails" class="admin-card" style="display: none; margin-top: 15px;"></div>
-                </div>
-
-                <!-- بخش افزودن -->
-                <div class="admin-box">
-                    <h4>افزودن سرپرست جدید</h4>
-                    <input type="password" id="adminPass" placeholder="رمز افزودن سرپرست...">
-                    <input type="text" id="addName" placeholder="نام و نام خانوادگی">
-                    <input type="number" id="addAge" placeholder="سن">
-                    <input type="text" id="addPhone" placeholder="تلفن همراه">
-                    <input type="email" id="addEmail" placeholder="ایمیل">
-                    <input type="text" id="addSoroush" placeholder="آیدی سروش">
-                    <input type="text" id="addLocation" placeholder="استان و شهر">
-                    <button onclick="addAdmin()" class="btn" style="width: 100%; margin-top: 10px;">ثبت سرپرست</button>
-                    <p id="adminError" style="color: #ef4444; display: none;">رمز اشتباه است!</p>
-                </div>
-            </div>
-
-            <div class="modal-actions" style="margin-top: 20px;">
-                <button onclick="closeModal('adminModal')" class="btn btn-gray">بستن</button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        // ==========================================
-        // تنظیمات اولیه و رمزها
-        // ==========================================
         const MASTER_PASS = "A.15.R.14.T.22.A";
         const WRITE_PASS = "RAHAB44008";
         
@@ -217,48 +199,30 @@
 
         let currentAuthTarget = null;
 
-        // ==========================================
-        // مدیریت صفحات (تب‌ها)
-        // ==========================================
+        // مدیریت صفحات
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById('page-' + pageId).classList.add('active');
             window.scrollTo(0, 0);
+            if(pageId === 'admin') renderAllAdmins();
         }
 
-        // ==========================================
-        // دیتابیس محلی
-        // ==========================================
+        // دیتابیس
         function getAdmins() {
-            if (!localStorage.getItem('ar_admins')) {
-                localStorage.setItem('ar_admins', JSON.stringify(INITIAL_ADMINS));
-            }
+            if (!localStorage.getItem('ar_admins')) localStorage.setItem('ar_admins', JSON.stringify(INITIAL_ADMINS));
             return JSON.parse(localStorage.getItem('ar_admins'));
         }
         function saveAdmins(admins) { localStorage.setItem('ar_admins', JSON.stringify(admins)); }
 
         function getMinutes() {
-            if (!localStorage.getItem('ar_minutes')) {
-                localStorage.setItem('ar_minutes', JSON.stringify(["اولین صورت‌جلسه تیم A.R در تاریخ ۱۴۰۵/۰۹/۱۵ برگزار شد."]));
-            }
+            if (!localStorage.getItem('ar_minutes')) localStorage.setItem('ar_minutes', JSON.stringify(["اولین صورت‌جلسه تیم A.R در تاریخ ۱۴۰۵/۰۹/۱۵ برگزار شد."]));
             return JSON.parse(localStorage.getItem('ar_minutes'));
         }
         function saveMinutes(mins) { localStorage.setItem('ar_minutes', JSON.stringify(mins)); }
 
-        function getAnnouncements() {
-            if (!localStorage.getItem('ar_announcements')) {
-                localStorage.setItem('ar_announcements', JSON.stringify(["به وب‌سایت جدید تیم A.R خوش آمدید!"]));
-            }
-            return JSON.parse(localStorage.getItem('ar_announcements'));
-        }
-        function saveAnnouncements(ann) { localStorage.setItem('ar_announcements', JSON.stringify(ann)); }
-
-        // ==========================================
-        // مدیریت مودال‌ها
-        // ==========================================
+        // مودال رمز
         function requestAccess(target) {
             currentAuthTarget = target;
-            document.getElementById('authTitle').innerText = "ورود به بخش " + (target === 'minutes' ? "صورت‌جلسات" : (target === 'admin' ? "پنل مدیریت" : "اطلاعیه‌ها"));
             document.getElementById('authPassword').value = '';
             document.getElementById('authError').style.display = 'none';
             document.getElementById('authModal').classList.add('active');
@@ -270,14 +234,9 @@
                 closeModal('authModal');
                 if (currentAuthTarget === 'minutes') {
                     renderMinutes();
-                    document.getElementById('minutesModal').classList.add('active');
+                    showPage('minutes');
                 } else if (currentAuthTarget === 'admin') {
-                    document.getElementById('adminDetails').style.display = 'none';
-                    document.getElementById('searchUID').value = '';
-                    document.getElementById('adminModal').classList.add('active');
-                } else if (currentAuthTarget === 'announcements') {
-                    renderAnnouncements();
-                    document.getElementById('announcementsModal').classList.add('active');
+                    showPage('admin');
                 }
             } else {
                 document.getElementById('authError').style.display = 'block';
@@ -286,44 +245,57 @@
 
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-        // ==========================================
-        // اطلاعیه‌ها
-        // ==========================================
-        function renderAnnouncements() {
-            const anns = getAnnouncements();
-            const container = document.getElementById('announcementsList');
-            if (anns.length === 0) { container.innerHTML = "<p>اطلاعیه‌ای ثبت نشده است.</p>"; return; }
-            container.innerHTML = anns.map((a, i) => `<div class="list-item">${a}</div>`).join('');
-        }
-
-        // ==========================================
-        // صورت‌جلسات
-        // ==========================================
+        // ================= صورت‌جلسات =================
         function renderMinutes() {
             const mins = getMinutes();
             const container = document.getElementById('minutesList');
-            if (mins.length === 0) { container.innerHTML = "<p>صورت‌جلسه‌ای ثبت نشده است.</p>"; return; }
-            container.innerHTML = mins.map((m, i) => `<div class="list-item"><b>صورت‌جلسه ${i+1}:</b><br>${m}</div>`).join('');
+            if (mins.length === 0) {
+                container.innerHTML = "<p style='color: #94a3b8;'>موردی ثبت نشده است.</p>";
+                return;
+            }
+            // لیست با فونت درشت‌تر و خواناتر
+            container.innerHTML = mins.map((m, i) => `
+                <div class="large-item">
+                    <b>مورد ${i+1}:</b>
+                    <p>${m}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleAddMinutesForm() {
+            const form = document.getElementById('addMinutesForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
         }
 
         function addMinutes() {
             const pass = document.getElementById('minutesPass').value;
             const text = document.getElementById('minutesText').value;
             if (pass !== WRITE_PASS) { document.getElementById('minutesError').style.display = 'block'; return; }
-            if (!text.trim()) return alert('متن صورت‌جلسه خالی است!');
+            if (!text.trim()) return alert('متن خالی است!');
             const mins = getMinutes();
             mins.push(text);
             saveMinutes(mins);
             document.getElementById('minutesPass').value = '';
             document.getElementById('minutesText').value = '';
             document.getElementById('minutesError').style.display = 'none';
+            toggleAddMinutesForm();
             renderMinutes();
-            alert('صورت‌جلسه با موفقیت ثبت شد!');
+            alert('ثبت شد!');
         }
 
-        // ==========================================
-        // پنل مدیریت
-        // ==========================================
+        // ================= پنل مدیریت =================
+        function renderAllAdmins() {
+            const admins = getAdmins();
+            const container = document.getElementById('allAdminsList');
+            container.innerHTML = admins.map(a => `
+                <div class="admin-mini-card">
+                    <h4>${a.name}</h4>
+                    <p><b>کد یکتا:</b> ${a.uid.substring(0,8)}...</p>
+                    <button onclick="document.getElementById('searchUID').value='${a.uid}'; searchAdmin();" class="btn" style="padding: 5px 10px; font-size: 12px; margin-top: 10px;">مشاهده جزئیات</button>
+                </div>
+            `).join('');
+        }
+
         function searchAdmin() {
             const uid = document.getElementById('searchUID').value.trim();
             const admins = getAdmins();
@@ -332,6 +304,7 @@
             if (found) {
                 detailsDiv.style.display = 'block';
                 detailsDiv.innerHTML = `
+                    <h3>مشخصات سرپرست</h3>
                     <p><b>نام:</b> ${found.name}</p>
                     <p><b>سن:</b> ${found.age}</p>
                     <p><b>تلفن:</b> ${found.phone}</p>
@@ -343,6 +316,11 @@
                 detailsDiv.style.display = 'block';
                 detailsDiv.innerHTML = `<p style="color: #ef4444;">سرپرستی یافت نشد!</p>`;
             }
+        }
+
+        function toggleAddAdminForm() {
+            const form = document.getElementById('addAdminForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
         }
 
         function addAdmin() {
@@ -362,7 +340,10 @@
             admins.push(newAdmin);
             saveAdmins(admins);
             document.getElementById('adminPass').value = '';
+            document.getElementById('addName').value = '';
             document.getElementById('adminError').style.display = 'none';
+            toggleAddAdminForm();
+            renderAllAdmins();
             alert(`سرپرست اضافه شد!\nکد یکتا: ${newAdmin.uid}`);
         }
 
