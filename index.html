@@ -93,7 +93,7 @@
         </div>
     </section>
 
-    <!-- صفحه اختصاصی اطلاعیه‌ها و صورت‌جلسات (تمام صفحه) -->
+    <!-- صفحه اختصاصی اطلاعیه‌ها و صورت‌جلسات -->
     <section id="page-minutes" class="page">
         <div class="container">
             <div class="page-header">
@@ -101,18 +101,17 @@
                 <button onclick="showPage('home')" class="btn btn-gray">بازگشت</button>
             </div>
             
-            <div class="content-box">
-                <!-- لیست اطلاعیه‌ها و صورت‌جلسات -->
+            <div class="content-box" style="padding-bottom: 100px;">
                 <div id="minutesList" class="large-list"></div>
             </div>
 
-            <!-- دکمه شناور + برای افزودن -->
-            <button class="fab-btn" onclick="toggleAddMinutesForm()">+</button>
+            <!-- دکمه شناور بزرگ + -->
+            <button class="fab-btn" onclick="toggleAddMinutesForm()" title="افزودن مورد جدید">+</button>
 
-            <!-- فرم افزودن (مخفی است و با + باز می‌شود) -->
+            <!-- فرم افزودن -->
             <div id="addMinutesForm" class="add-form" style="display: none;">
                 <h3>افزودن مورد جدید</h3>
-                <input type="password" id="minutesPass" placeholder="رمز افزودن (RAHAB44008)...">
+                <input type="password" id="minutesPass" placeholder="رمز عبور را وارد کنید...">
                 <textarea id="minutesText" rows="4" placeholder="متن اطلاعیه یا صورت‌جلسه را بنویسید..."></textarea>
                 <div style="display: flex; gap: 10px;">
                     <button onclick="addMinutes()" class="btn" style="flex: 1;">ثبت</button>
@@ -123,7 +122,7 @@
         </div>
     </section>
 
-    <!-- صفحه اختصاصی پنل مدیریت (تمام صفحه) -->
+    <!-- صفحه اختصاصی پنل مدیریت -->
     <section id="page-admin" class="page">
         <div class="container">
             <div class="page-header">
@@ -131,7 +130,7 @@
                 <button onclick="showPage('home')" class="btn btn-gray">بازگشت</button>
             </div>
             
-            <div class="content-box">
+            <div class="content-box" style="padding-bottom: 100px;">
                 <div class="search-box">
                     <input type="text" id="searchUID" placeholder="کد یکتای سرپرست را وارد کنید...">
                     <button onclick="searchAdmin()" class="btn">جستجو</button>
@@ -140,13 +139,13 @@
                 <div id="allAdminsList" class="all-admins-grid"></div>
             </div>
 
-            <!-- دکمه شناور + برای افزودن -->
-            <button class="fab-btn" onclick="toggleAddAdminForm()">+</button>
+            <!-- دکمه شناور بزرگ + -->
+            <button class="fab-btn" onclick="toggleAddAdminForm()" title="افزودن سرپرست جدید">+</button>
 
-            <!-- فرم افزودن سرپرست (مخفی) -->
+            <!-- فرم افزودن سرپرست -->
             <div id="addAdminForm" class="add-form" style="display: none;">
                 <h3>افزودن سرپرست جدید</h3>
-                <input type="password" id="adminPass" placeholder="رمز افزودن (RAHAB44008)...">
+                <input type="password" id="adminPass" placeholder="رمز عبور را وارد کنید...">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <input type="text" id="addName" placeholder="نام و نام خانوادگی">
                     <input type="number" id="addAge" placeholder="سن">
@@ -155,7 +154,7 @@
                     <input type="text" id="addSoroush" placeholder="آیدی سروش">
                     <input type="text" id="addLocation" placeholder="استان و شهر">
                 </div>
-                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
                     <button onclick="addAdmin()" class="btn" style="flex: 1;">ثبت</button>
                     <button onclick="toggleAddAdminForm()" class="btn btn-gray" style="flex: 1;">لغو</button>
                 </div>
@@ -190,6 +189,9 @@
     </div>
 
     <script>
+        // ==========================================
+        // رمزهای عبور
+        // ==========================================
         const MASTER_PASS = "A.15.R.14.T.22.A";
         const WRITE_PASS = "RAHAB44008";
         
@@ -204,7 +206,12 @@
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById('page-' + pageId).classList.add('active');
             window.scrollTo(0, 0);
+            // بستن فرم‌ها در صورت باز بودن
+            document.getElementById('addMinutesForm').style.display = 'none';
+            document.getElementById('addAdminForm').style.display = 'none';
+            
             if(pageId === 'admin') renderAllAdmins();
+            if(pageId === 'minutes') renderMinutes();
         }
 
         // دیتابیس
@@ -250,10 +257,9 @@
             const mins = getMinutes();
             const container = document.getElementById('minutesList');
             if (mins.length === 0) {
-                container.innerHTML = "<p style='color: #94a3b8;'>موردی ثبت نشده است.</p>";
+                container.innerHTML = "<p style='color: #94a3b8; text-align: center; font-size: 16px;'>موردی ثبت نشده است.</p>";
                 return;
             }
-            // لیست با فونت درشت‌تر و خواناتر
             container.innerHTML = mins.map((m, i) => `
                 <div class="large-item">
                     <b>مورد ${i+1}:</b>
