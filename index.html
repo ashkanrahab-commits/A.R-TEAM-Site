@@ -4,104 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A.R Team | تیم توسعه‌دهندگان نوجوان</title>
-    <meta name="description" content="تیم توسعه‌دهندگان A.R، متشکل از نوجوانان بااستعداد ایرانی، سازنده اپلیکیشن‌های کاربردی و بازی.">
+    <meta name="description" content="ما یک تیم ۱۵ نفره از نوجوانان با استعداد از سراسر ایران هستیم که اپلیکیشن و بازی می‌سازیم. از ما حمایت کنید.">
     <link rel="stylesheet" href="style.css">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
 
-    <!-- هدر با لوگوی بزرگ -->
-    <header class="main-header">
-        <div class="header-top-bar">
+    <!-- هدر و لوگو -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="logo.png" alt="A.R Team Logo" class="header-logo-img">
+            </div>
             <nav>
                 <a href="#about">درباره ما</a>
                 <a href="#apps">اپلیکیشن‌ها</a>
+                <a href="#" onclick="requestAccess('announcements')">اطلاعیه‌ها</a>
+                <a href="#" onclick="requestAccess('minutes')">صورت‌جلسات</a>
+                <a href="#" onclick="requestAccess('admin')">پنل مدیریت</a>
                 <a href="#contact">تماس با ما</a>
             </nav>
         </div>
-        <div class="header-banner">
-            <img src="logo.png" alt="A.R Team Logo" class="banner-logo">
-        </div>
     </header>
 
-    <!-- بخش درباره ما -->
+    <!-- بخش معرفی -->
     <section id="about" class="hero">
         <div class="container">
-            <h2>ما تیم <span>A.R</span> هستیم</h2>
-            <p>
-                متشکل از ۱۵ نوجوان مستعد از سراسر ایران. ما باور داریم که خلق ارزش، سن نمی‌شناسد. 
-                با تکیه بر دانش فنی و خلاقیت، اپلیکیشن‌هایی می‌سازیم که زندگی روزمره را ساده‌تر می‌کنند.
-            </p>
-            <a href="#apps" class="btn-main">مشاهده محصولات</a>
+            <h2>سخنان موسس گروه با مردم:</h2>
+            <div class="founder-speech">
+                <p>
+                    درود<br><br>
+                    <b>A.R TEAM</b> یک تیم پانزده نفره از نوجوانان پویا و تلاشگر ایران زمین است؛ تیمی که معتقد است سن، محدودیتی برای خلق آثار، گسترش نوآوری و تکامل انسان‌ها نیست.<br>
+                    افراد این تیم، با رده سنی مختلف از جای جای ایران زمین، گرد یکدیگر آمده‌اند؛ ما با همفکری، همکاری و هماهنگی و با خلاقیت سرشارشان برنامه‌هایی کاربردی برای رفع نیازهایتان و بازی‌هایی مهیج برای گذراندن اوقات فراغتتان طراحی و منتشر کرده‌ایم.<br>
+                    بدین صورت هر نقطه نظر، انتقاد، پیشنهاد و یا نظر مثبت شما می‌تواند انگیزه‌ای باشد برای امتداد این مسیر، بهینه‌سازی برنامه‌ها، پیدا کردن نقاط ضعف، خلق برنامه‌هایی بهتر و بیشتر.<br>
+                    من به عنوان معاون اتاق فکر تیم، سرگروه و موسس <b>A.R TEAM</b> از شما خواهشمندم که از تیم حمایت کنید و برنامه‌های ما را با آشنایانتان به اشتراک بگذارید.
+                </p>
+                <div class="signature">
+                    با احترام موسس A.R TEAM، اشکان رهاب
+                </div>
+            </div>
+            <a href="#apps" class="btn">مشاهده اپلیکیشن‌ها</a>
         </div>
     </section>
 
     <!-- بخش اپلیکیشن‌ها -->
     <section id="apps" class="apps-section">
         <div class="container">
-            <h2>محصولات ما</h2>
+            <h2>اپلیکیشن‌های ما</h2>
             <div class="app-grid">
                 
-                <!-- کارت قسطینو (با هاور) -->
                 <div class="app-card">
                     <img src="ghestino.png" alt="قسطینو" class="app-icon-img">
                     <h3>قسطینو</h3>
-                    <p class="app-desc">دستیار هوشمند مدیریت اقساط و چک‌ها. کاملاً آفلاین، امن و با تقویم شمسی.</p>
-                    <!-- اطلاعات اضافی برای هاور -->
-                    <div class="app-extra-info">
-                        <span>🔒 کاملاً آفلاین</span>
-                        <span>📊 نمودارهای تحلیلی</span>
-                        <span>📅 تقویم شمسی</span>
-                    </div>
+                    <p>مدیریت هوشمند اقساط، چک‌ها و سررسیدها با تقویم شمسی و کاملاً آفلاین.</p>
                     <div class="app-links">
-                        <a href="https://cafebazaar.ir/app/com.ghestino.final" class="download-btn bazaar" target="_blank">دریافت از بازار</a>
-                        <a href="https://myket.ir/app/com.ghestino.final" class="download-btn myket" target="_blank">دریافت از مایکت</a>
+                        <a href="https://cafebazaar.ir/app/com.ghestino.final" class="download-btn" target="_blank">دانلود از بازار</a>
+                        <a href="https://myket.ir/app/com.ghestino.final" class="download-btn myket" target="_blank">دانلود از مایکت</a>
                     </div>
                 </div>
 
-                <!-- کارت ماشین حساب (با هاور) -->
                 <div class="app-card">
                     <img src="calculator.png" alt="ماشین حساب حرفه‌ای" class="app-icon-img">
                     <h3>ماشین حساب حرفه‌ای</h3>
-                    <p class="app-desc">جامع‌ترین ماشین‌حساب با توابع علمی، تبدیل واحد و محاسبات مالی.</p>
-                    <div class="app-extra-info">
-                        <span>📐 توابع مثلثاتی</span>
-                        <span>📏 تبدیل واحد</span>
-                        <span>💰 محاسبات مالی</span>
-                    </div>
+                    <p>ماشین‌حساب مهندسی و حرفه‌ای با رابط کاربری مدرن برای محاسبات روزمره.</p>
                     <div class="app-links">
-                        <a href="https://myket.ir/app/com.rahab.cal" class="download-btn myket" target="_blank">دریافت از مایکت</a>
-                        <span class="download-btn disabled">به زودی در بازار</span>
+                        <a href="#" class="download-btn" target="_blank">به زودی...</a>
                     </div>
                 </div>
 
-                <!-- کارت رازنامه (با هاور) -->
                 <div class="app-card">
                     <img src="razname.png" alt="رازنامه کهن" class="app-icon-img">
                     <h3>رازنامه کهن</h3>
-                    <p class="app-desc">ماجراجویی ادبی و معمایی در دل اشعار حافظ و سعدی.</p>
-                    <div class="app-extra-info">
-                        <span>✍️ اشعار حافظ و سعدی</span>
-                        <span>🧩 معماهای چالشی</span>
-                        <span>📖 داستان تعاملی</span>
-                    </div>
+                    <p>یک ماجراجویی ادبی معمایی در دل اشعار حافظ و سعدی. راز نسخه گمشده را کشف کنید.</p>
                     <div class="app-links">
-                        <span class="download-btn disabled">به زودی...</span>
+                        <a href="https://cafebazaar.ir" class="download-btn" target="_blank">دانلود از بازار</a>
+                        <a href="https://myket.ir" class="download-btn myket" target="_blank">دانلود از مایکت</a>
                     </div>
                 </div>
 
-                <!-- کارت انجمن اشباح (با هاور) -->
                 <div class="app-card">
                     <img src="ashbah.png" alt="انجمن اشباح" class="app-icon-img">
                     <h3>انجمن اشباح</h3>
-                    <p class="app-desc">بازی گروهی و رازآلود برای شب‌های دورهمی. یک نفر شبح است...</p>
-                    <div class="app-extra-info">
-                        <span>👥 بازی گروهی</span>
-                        <span>🕵️‍♂️ نقش مخفی</span>
-                        <span>🎭 دورهمی و سرگرمی</span>
-                    </div>
+                    <p>تجربه یک بازی گروهی و رازآلود در کنار دوستانتان. یک نفر در میان شما شبح است...</p>
                     <div class="app-links">
-                        <span class="download-btn disabled">به زودی...</span>
+                        <a href="https://cafebazaar.ir" class="download-btn" target="_blank">دانلود از بازار</a>
+                        <a href="https://myket.ir" class="download-btn myket" target="_blank">دانلود از مایکت</a>
                     </div>
                 </div>
 
@@ -109,29 +96,268 @@
         </div>
     </section>
 
-    <!-- بخش حمایت (اصلاح شده) -->
+    <!-- بخش حمایت -->
     <section class="support-section">
         <div class="container">
             <h2>ما به حمایت شما نیاز داریم</h2>
-            <p>
-                ما یه تیم نوجوانیم و برای ادامه مسیر و ساختن اپ‌های بهتر، به حمایت شما نیاز داریم. 
-                هر دانلود و هر بازخورد شما، به ما انرژی می‌ده.
-            </p>
-            <!-- لینک حمایت به ایمیل تغییر کرد -->
-            <a href="mailto:ashkanrahab@gmail.com?subject=حمایت از تیم A.R" class="btn-orange">حمایت از ما</a>
+            <p>ما یه تیم نوجوانیم و برای ادامه مسیر و ساختن اپ‌های بهتر، به حمایت شما نیاز داریم. هر دانلود و هر بازخورد شما، به ما انرژی می‌ده.</p>
+            <a href="mailto:ashkanrahab@gmail.com" class="btn btn-orange">حمایت از ما</a>
         </div>
     </section>
 
     <!-- فوتر و تماس -->
     <footer id="contact">
         <div class="container">
-            <p>برای همکاری یا پشتیبانی با ما در تماس باشید:</p>
+            <p>ما را در مسیر ساخت اپلیکیشن‌های بهتر همراهی کنید.</p>
             <p class="email">ایمیل: <a href="mailto:ashkanrahab@gmail.com">ashkanrahab@gmail.com</a></p>
             <p class="phone">تماس: ۰۹۰۵۵۴۹۴۰۰۸</p>
-            <div class="footer-line"></div>
-            <p class="copyright">&copy; ۲۰۲۶ A.R Team. تمامی حقوق محفوظ است.</p>
+            <p>&copy; ۲۰۲۶ A.R Team. ساخته شده با عشق و تلاش نوجوانان ایرانی.</p>
         </div>
     </footer>
+
+    <!-- ================= مودال‌ها ================= -->
+
+    <!-- مودال ورود رمز -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h3 id="authTitle">ورود به بخش</h3>
+            <p>برای دسترسی لطفاً رمز عبور را وارد کنید.</p>
+            <input type="password" id="authPassword" placeholder="رمز عبور...">
+            <div class="modal-actions">
+                <button onclick="checkAuth()" class="btn">تایید</button>
+                <button onclick="closeModal('authModal')" class="btn btn-gray">انصراف</button>
+            </div>
+            <p id="authError" style="color: #ef4444; display: none; margin-top: 10px;">رمز اشتباه است!</p>
+        </div>
+    </div>
+
+    <!-- مودال صورت‌جلسات -->
+    <div id="minutesModal" class="modal">
+        <div class="modal-content wide-modal">
+            <h3>📜 صورت‌جلسات تیم</h3>
+            <div id="minutesList" class="list-container"></div>
+            
+            <hr style="border-color: #334155; margin: 20px 0;">
+            
+            <h4>افزودن صورت‌جلسه جدید (نیازمند رمز)</h4>
+            <input type="password" id="minutesPass" placeholder="رمز افزودن صورت‌جلسه...">
+            <textarea id="minutesText" rows="4" placeholder="متن صورت‌جلسه را اینجا بنویسید..."></textarea>
+            <div class="modal-actions">
+                <button onclick="addMinutes()" class="btn">ثبت صورت‌جلسه</button>
+                <button onclick="closeModal('minutesModal')" class="btn btn-gray">بستن</button>
+            </div>
+            <p id="minutesError" style="color: #ef4444; display: none;">رمز اشتباه است!</p>
+        </div>
+    </div>
+
+    <!-- مودال پنل مدیریت -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content wide-modal">
+            <h3>🛡️ پنل مدیریت سرپرستان</h3>
+            
+            <div class="search-box">
+                <input type="text" id="searchUID" placeholder="کد یکتای سرپرست را وارد کنید...">
+                <button onclick="searchAdmin()" class="btn">جستجو</button>
+            </div>
+            
+            <div id="adminDetails" class="admin-card" style="display: none;"></div>
+
+            <hr style="border-color: #334155; margin: 20px 0;">
+            
+            <h4>افزودن سرپرست جدید (نیازمند رمز)</h4>
+            <input type="password" id="adminPass" placeholder="رمز افزودن سرپرست...">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <input type="text" id="addName" placeholder="نام و نام خانوادگی">
+                <input type="number" id="addAge" placeholder="سن">
+                <input type="text" id="addPhone" placeholder="تلفن همراه">
+                <input type="email" id="addEmail" placeholder="ایمیل">
+                <input type="text" id="addSoroush" placeholder="آیدی سروش">
+                <input type="text" id="addLocation" placeholder="استان و شهر">
+            </div>
+            <div class="modal-actions" style="margin-top: 15px;">
+                <button onclick="addAdmin()" class="btn">ثبت سرپرست جدید</button>
+                <button onclick="closeModal('adminModal')" class="btn btn-gray">بستن</button>
+            </div>
+            <p id="adminError" style="color: #ef4444; display: none;">رمز اشتباه است!</p>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // تنظیمات اولیه و رمزها
+        // ==========================================
+        const MASTER_PASS = "A.15.R.14.T.22.A";
+        const WRITE_PASS = "RAHAB44008";
+        
+        // داده‌های اولیه (آرش حجت)
+        const INITIAL_ADMINS = [
+            {
+                uid: "3c71efe7-03d2-4c51-8495-d77a8f64bdf7",
+                name: "آرش حجت",
+                age: 14,
+                phone: "۰۹۱۱۳۹۶۳۹۶۰",
+                email: "arashhojjat8@gmail.com",
+                soroush: "ندارم فقط بله",
+                location: "مازندران نوشهر"
+            }
+        ];
+
+        let currentAuthTarget = null;
+
+        // ==========================================
+        // دیتابیس محلی
+        // ==========================================
+        function getAdmins() {
+            if (!localStorage.getItem('ar_admins')) {
+                localStorage.setItem('ar_admins', JSON.stringify(INITIAL_ADMINS));
+            }
+            return JSON.parse(localStorage.getItem('ar_admins'));
+        }
+
+        function saveAdmins(admins) {
+            localStorage.setItem('ar_admins', JSON.stringify(admins));
+        }
+
+        function getMinutes() {
+            if (!localStorage.getItem('ar_minutes')) {
+                localStorage.setItem('ar_minutes', JSON.stringify(["اولین صورت‌جلسه تیم A.R در تاریخ ۱۴۰۵/۰۹/۱۵ برگزار شد."]));
+            }
+            return JSON.parse(localStorage.getItem('ar_minutes'));
+        }
+
+        function saveMinutes(mins) {
+            localStorage.setItem('ar_minutes', JSON.stringify(mins));
+        }
+
+        // ==========================================
+        // مدیریت مودال‌ها
+        // ==========================================
+        function requestAccess(target) {
+            currentAuthTarget = target;
+            document.getElementById('authTitle').innerText = "ورود به بخش " + (target === 'minutes' ? "صورت‌جلسات" : "پنل مدیریت");
+            document.getElementById('authPassword').value = '';
+            document.getElementById('authError').style.display = 'none';
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function checkAuth() {
+            const pass = document.getElementById('authPassword').value;
+            if (pass === MASTER_PASS) {
+                closeModal('authModal');
+                if (currentAuthTarget === 'minutes') {
+                    renderMinutes();
+                    document.getElementById('minutesModal').classList.add('active');
+                } else if (currentAuthTarget === 'admin') {
+                    document.getElementById('adminDetails').style.display = 'none';
+                    document.getElementById('searchUID').value = '';
+                    document.getElementById('adminModal').classList.add('active');
+                }
+            } else {
+                document.getElementById('authError').style.display = 'block';
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // ==========================================
+        // صورت‌جلسات
+        // ==========================================
+        function renderMinutes() {
+            const mins = getMinutes();
+            const container = document.getElementById('minutesList');
+            if (mins.length === 0) {
+                container.innerHTML = "<p>صورت‌جلسه‌ای ثبت نشده است.</p>";
+                return;
+            }
+            container.innerHTML = mins.map((m, i) => `<div class="list-item"><b>صورت‌جلسه ${i+1}:</b><br>${m}</div>`).join('');
+        }
+
+        function addMinutes() {
+            const pass = document.getElementById('minutesPass').value;
+            const text = document.getElementById('minutesText').value;
+            
+            if (pass !== WRITE_PASS) {
+                document.getElementById('minutesError').style.display = 'block';
+                return;
+            }
+            if (!text.trim()) return alert('متن صورت‌جلسه خالی است!');
+
+            const mins = getMinutes();
+            mins.push(text);
+            saveMinutes(mins);
+            
+            document.getElementById('minutesPass').value = '';
+            document.getElementById('minutesText').value = '';
+            document.getElementById('minutesError').style.display = 'none';
+            renderMinutes();
+            alert('صورت‌جلسه با موفقیت ثبت شد!');
+        }
+
+        // ==========================================
+        // پنل مدیریت
+        // ==========================================
+        function searchAdmin() {
+            const uid = document.getElementById('searchUID').value.trim();
+            const admins = getAdmins();
+            const found = admins.find(a => a.uid === uid);
+            const detailsDiv = document.getElementById('adminDetails');
+
+            if (found) {
+                detailsDiv.style.display = 'block';
+                detailsDiv.innerHTML = `
+                    <h4>مشخصات سرپرست</h4>
+                    <p><b>نام:</b> ${found.name}</p>
+                    <p><b>سن:</b> ${found.age}</p>
+                    <p><b>تلفن:</b> ${found.phone}</p>
+                    <p><b>ایمیل:</b> ${found.email}</p>
+                    <p><b>آیدی سروش:</b> ${found.soroush}</p>
+                    <p><b>محل سکونت:</b> ${found.location}</p>
+                `;
+            } else {
+                detailsDiv.style.display = 'block';
+                detailsDiv.innerHTML = `<p style="color: #ef4444;">سرپرستی با این کد یکتا یافت نشد!</p>`;
+            }
+        }
+
+        function addAdmin() {
+            const pass = document.getElementById('adminPass').value;
+            
+            if (pass !== WRITE_PASS) {
+                document.getElementById('adminError').style.display = 'block';
+                return;
+            }
+
+            const newAdmin = {
+                uid: generateUUID(),
+                name: document.getElementById('addName').value,
+                age: document.getElementById('addAge').value,
+                phone: document.getElementById('addPhone').value,
+                email: document.getElementById('addEmail').value,
+                soroush: document.getElementById('addSoroush').value,
+                location: document.getElementById('addLocation').value
+            };
+
+            if (!newAdmin.name || !newAdmin.age) return alert('حداقل نام و سن را وارد کنید!');
+
+            const admins = getAdmins();
+            admins.push(newAdmin);
+            saveAdmins(admins);
+
+            document.getElementById('adminPass').value = '';
+            document.getElementById('addName').value = '';
+            document.getElementById('adminError').style.display = 'none';
+            alert(`سرپرست با موفقیت اضافه شد!\nکد یکتای او: ${newAdmin.uid}`);
+        }
+
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+    </script>
 
 </body>
 </html>
