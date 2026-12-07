@@ -105,10 +105,8 @@
                 <div id="minutesList" class="large-list"></div>
             </div>
 
-            <!-- دکمه شناور بزرگ + -->
             <button class="fab-btn" onclick="toggleAddMinutesForm()" title="افزودن مورد جدید">+</button>
 
-            <!-- فرم افزودن -->
             <div id="addMinutesForm" class="add-form" style="display: none;">
                 <h3>افزودن مورد جدید</h3>
                 <input type="password" id="minutesPass" placeholder="رمز عبور را وارد کنید...">
@@ -139,10 +137,8 @@
                 <div id="allAdminsList" class="all-admins-grid"></div>
             </div>
 
-            <!-- دکمه شناور بزرگ + -->
             <button class="fab-btn" onclick="toggleAddAdminForm()" title="افزودن سرپرست جدید">+</button>
 
-            <!-- فرم افزودن سرپرست -->
             <div id="addAdminForm" class="add-form" style="display: none;">
                 <h3>افزودن سرپرست جدید</h3>
                 <input type="password" id="adminPass" placeholder="رمز عبور را وارد کنید...">
@@ -290,16 +286,57 @@
         }
 
         // ================= پنل مدیریت =================
+                // ================= پنل مدیریت =================
         function renderAllAdmins() {
             const admins = getAdmins();
             const container = document.getElementById('allAdminsList');
-            container.innerHTML = admins.map(a => `
-                <div class="admin-mini-card">
-                    <h4>${a.name}</h4>
-                    <p><b>کد یکتا:</b> ${a.uid.substring(0,8)}...</p>
-                    <button onclick="document.getElementById('searchUID').value='${a.uid}'; searchAdmin();" class="btn" style="padding: 5px 10px; font-size: 12px; margin-top: 10px;">مشاهده جزئیات</button>
+            
+            if (admins.length === 0) {
+                container.innerHTML = "<p style='color: #94a3b8; text-align: center;'>هیچ سرپرستی ثبت نشده است.</p>";
+                return;
+            }
+
+            container.innerHTML = admins.map((a, index) => `
+                <div class="admin-mini-card" style="text-align: right; display: flex; flex-direction: column;">
+                    <!-- نام سرپرست -->
+                    <h4 style="color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 10px;">👤 ${a.name}</h4>
+                    
+                    <!-- توضیحات -->
+                    <div style="flex: 1; margin-bottom: 15px;">
+                        <p><b>سن:</b> ${a.age}</p>
+                        <p><b>تلفن:</b> ${a.phone}</p>
+                        <p><b>ایمیل:</b> ${a.email}</p>
+                        <p><b>سروش:</b> ${a.soroush}</p>
+                        <p><b>محل:</b> ${a.location}</p>
+                    </div>
+                    
+                    <!-- کد یکتا -->
+                    <div style="background: #0f172a; border-radius: 8px; padding: 10px; margin-bottom: 15px; word-break: break-all;">
+                        <small style="color: #94a3b8; display: block; margin-bottom: 5px;">کد یکتا:</small>
+                        <code style="color: #f97316; font-size: 12px; direction: ltr; display: block; text-align: left;">${a.uid}</code>
+                    </div>
+
+                    <!-- دکمه‌ها -->
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="document.getElementById('searchUID').value='${a.uid}'; searchAdmin();" class="btn" style="flex: 1; padding: 8px; font-size: 12px;">جزئیات</button>
+                        <button onclick="deleteAdmin('${a.uid}')" class="btn" style="background-color: #ef4444; flex: 1; padding: 8px; font-size: 12px;">حذف</button>
+                    </div>
                 </div>
             `).join('');
+        }
+
+        function deleteAdmin(uid) {
+            if (!confirm('آیا مطمئن هستید که می‌خواهید این سرپرست را حذف کنید؟')) return;
+            
+            let admins = getAdmins();
+            admins = admins.filter(a => a.uid !== uid);
+            saveAdmins(admins);
+            
+            renderAllAdmins();
+            document.getElementById('adminDetails').style.display = 'none';
+            document.getElementById('searchUID').value = '';
+            
+            alert('سرپرست با موفقیت حذف شد.');
         }
 
         function searchAdmin() {
